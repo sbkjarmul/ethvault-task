@@ -1,4 +1,5 @@
 const app = require("./app");
+
 const connectDatabase = require("./config/database");
 const cloudinary = require("cloudinary");
 const PORT = process.env.PORT || 4000;
@@ -9,8 +10,6 @@ process.on("uncaughtException", (err) => {
   process.exit(1);
 });
 
-const server = app.listen(PORT, () => {
+app.listen(PORT, () => {
   console.log(`Server running`);
 });
-
-

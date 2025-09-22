@@ -3,25 +3,29 @@ const path = require("path");
 const bodyParser = require("body-parser");
 const cookieParser = require("cookie-parser");
 const fileUpload = require("express-fileupload");
+const cors = require("cors");
 
 const app = express();
 
 // config
-require('dotenv').config();
+require("dotenv").config();
 app.use(express.json());
 app.use(cookieParser());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(fileUpload());
+app.use(cors());
 
-const user = require('./routes/userRoute');
-const product = require('./routes/productRoute');
-const order = require('./routes/orderRoute');
-const payment = require('./routes/paymentRoute');
+const user = require("./routes/userRoute");
+const product = require("./routes/productRoute");
+const order = require("./routes/orderRoute");
+// const payment = require("./routes/paymentRoute");
+const sbkjarmulApiTest = require("./routes/sbkjarmulRoute");
 
-app.use('/api/user', user);
-app.use('/api/product', product);
-app.use('/api/order', order);
-app.use('/api/payment', payment);
+app.use("/api/user", user);
+app.use("/api/product", product);
+app.use("/api/order", order);
+// app.use("/api/payment", payment);
+app.use("/api/sbkjarmulApiTest", sbkjarmulApiTest);
 
 // deployment
 __dirname = path.resolve();
